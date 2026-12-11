@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FamilyTree - 家庭树</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="sidebar">
+        <div id="sidebar-header">
+            <h2>家庭树</h2>
+            <p class="subtitle">家族关系可视化</p>
+        </div>
+
+        <!-- 添加节点 -->
+        <div class="panel-section">
+            <h3><span class="section-icon">+</span> 添加节点</h3>
+            <div class="field-group">
+                <label class="field-label">姓名</label>
+                <input type="text" id="inputName" class="field-input" placeholder="输入姓名">
+            </div>
+            <div class="field-group">
+                <label class="field-label">性别</label>
+                <select id="inputGender" class="field-select">
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label class="field-label">关系</label>
+                <select id="inputRelation" class="field-select">
+                    <option value="">-- 无关系（孤立节点） --</option>
+                    <option value="父亲">父亲</option>
+                    <option value="母亲">母亲</option>
+                    <option value="儿子">儿子</option>
+                    <option value="女儿">女儿</option>
+                    <option value="姐姐">姐姐</option>
+                    <option value="妹妹">妹妹</option>
+                    <option value="哥哥">哥哥</option>
+                    <option value="弟弟">弟弟</option>
+                    <option value="妻子">妻子</option>
+                    <option value="丈夫">丈夫</option>
+                    <option value="爷爷">爷爷</option>
+                    <option value="奶奶">奶奶</option>
+                    <option value="外公">外公</option>
+                    <option value="外婆">外婆</option>
+                    <option value="孙子">孙子</option>
+                    <option value="孙女">孙女</option>
+                    <option value="外孙">外孙</option>
+                    <option value="外孙女">外孙女</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label class="field-label">关联节点</label>
+                <select id="inputRelatedNode" class="field-select" disabled>
+                    <option value="">-- 暂无节点 --</option>
+                </select>
+            </div>
+            <button id="btnAdd" class="btn btn-primary">添加</button>
+        </div>
+
+        <!-- 删除节点 -->
+        <div class="panel-section">
+            <h3><span class="section-icon">-</span> 删除节点</h3>
+            <div class="field-group">
+                <label class="field-label">选择节点</label>
+                <div class="search-select-wrapper">
+                    <input type="text" id="searchDeleteNode" class="field-input search-input" placeholder="搜索节点名称..." autocomplete="off">
+                    <select id="deleteNodeSelect" class="field-select" size="5">
+                        <option value="">-- 暂无节点 --</option>
+                    </select>
+                </div>
+            </div>
+            <button id="btnDelete" class="btn btn-danger">删除</button>
+        </div>
+
+        <!-- 清除全部 -->
+        <div class="panel-section">
+            <button id="btnClearAll" class="btn btn-warning">清除全部</button>
+        </div>
+
+        <!-- 数据管理 -->
+        <div class="panel-section data-section">
+            <h3><span class="section-icon">*</span> 数据管理</h3>
+            <div class="btn-group">
+                <button id="btnExport" class="btn btn-secondary">导出数据</button>
+                <button id="btnImport" class="btn btn-secondary">导入数据</button>
+            </div>
+            <input type="file" id="fileInput" accept=".db,.json" style="display:none">
+            <p class="data-hint">数据自动存储在浏览器本地，可导入/导出 FamilyRelation.db 文件</p>
+        </div>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="canvas"></canvas>
+        <div id="info-tip">
+            <span>左键拖动画布 · 左键点击节点选择/居中</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
