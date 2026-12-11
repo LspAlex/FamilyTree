@@ -141,3 +141,14 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Runtime File(as needed)
+*.db-journal
+*.db-wal
+*.db-shm
+*.db
+
+# System/IDE
+Thumbs.db
+.DS_Store
+.vs/
